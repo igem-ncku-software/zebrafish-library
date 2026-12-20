@@ -378,8 +378,7 @@ img { max-width: 100%; display: block; }
   color: var(--blue-ink);
   margin: 1.5rem 0 0.35rem;
 }
-#intro h3 + .intro-q,
-#conclusion h3 + .intro-q { margin-top: 0; }
+#intro h3 + .intro-q { margin-top: 0; }
 #intro p { max-width: 40em; }
 
 /* 活動簡介的基本資料 */
@@ -425,8 +424,7 @@ img { max-width: 100%; display: block; }
   margin-bottom: 0.15rem;
 }
 /* 結論 */
-.conclusion-list { margin: 0; padding-left: 1.5em; max-width: 40em; }
-.conclusion-list li { padding-left: 0.25em; margin-bottom: 0.4em; }
+#conclusion p { max-width: 40em; }
 
 /* ============ 相簿 ============ */
 .album {

@@ -249,6 +249,73 @@ img { max-width: 100%; display: block; }
 .gl-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
 .gl-actions .btn { font-size: 1rem; cursor: pointer; }
 
+/* ============ 遊戲三：河川偵探 ============ */
+.river-game { margin-top: 1.5rem; }
+.rv-hint { margin-bottom: 0.75rem; color: var(--ink-soft); }
+.rv-figure {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  max-width: 52rem;
+}
+.rv-svg { display: block; width: 100%; height: auto; }
+.rv-water { fill: #9a9a72; transition: fill 1s ease; }
+.rv-svg[data-level="1"] .rv-water { fill: #93a088; }
+.rv-svg[data-level="2"] .rv-water { fill: #89a9ad; }
+.rv-svg[data-level="3"] .rv-water { fill: #7fb0d6; }
+
+.rv-item { cursor: pointer; outline: none; transition: opacity 0.8s ease; }
+.rv-hit { fill: transparent; }
+.rv-ring {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rv-pulse 1.8s ease-in-out infinite;
+}
+.rv-item:hover .rv-ring,
+.rv-item:focus-visible .rv-ring { stroke-width: 3; }
+.rv-item.is-fixed { opacity: 0; pointer-events: none; }
+@keyframes rv-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.12); opacity: 0.35; }
+}
+
+/* 河水髒的時候，魚灰灰的、不太動；變乾淨後恢復顏色、游起來 */
+.rv-swimmer { filter: grayscale(0.85); opacity: 0.7; transition: filter 1s, opacity 1s; }
+.rv-svg.is-clean .rv-swimmer {
+  filter: none;
+  opacity: 1;
+  animation: rv-swim 3.2s ease-in-out infinite alternate;
+}
+@keyframes rv-swim {
+  from { transform: translate(-14px, 0); }
+  to { transform: translate(14px, -4px); }
+}
+
+.rv-progress { margin: 1rem 0 0.5rem; color: var(--ink-soft); font-size: 0.95rem; }
+.rv-card,
+.rv-end {
+  margin-top: 0.75rem;
+  padding: 1rem 1.25rem;
+  max-width: 44rem;
+  background: var(--paper);
+  border-left: 4px solid var(--blue);
+}
+.rv-card h4 { font-size: 1.4rem; margin-bottom: 0.4rem; }
+.rv-card p,
+.rv-end p { margin: 0 0 0.75rem; }
+.rv-q { font-weight: 700; }
+.rv-choices { display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-start; }
+.rv-choice { text-align: left; font-size: 1.05rem; cursor: pointer; }
+.rv-choice:disabled { cursor: default; }
+.rv-choice.is-right { border-color: var(--blue); box-shadow: 0 0 0 2px var(--blue); color: var(--blue-ink); }
+.rv-choice.is-wrong { border-color: #b5523b; box-shadow: 0 0 0 2px #b5523b; color: #a4452f; opacity: 0.7; }
+.rv-feedback p { margin: 0.75rem 0 0; }
+.rv-end .btn { font-size: 1rem; cursor: pointer; }
+
 .fg-hint {
   margin-bottom: 0.75rem;
   color: var(--ink-soft);
@@ -570,4 +637,5 @@ img { max-width: 100%; display: block; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .fg-organ, .fg-slots, .gl-dark { transition: none; }
+  .rv-ring, .rv-svg.is-clean .rv-swimmer { animation: none; }
 }

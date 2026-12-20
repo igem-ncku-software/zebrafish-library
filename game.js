@@ -412,21 +412,21 @@
       img: 'images/glow-eye.jpg', w: 449, h: 453,
       alt: '受精後 36 小時的斑馬魚寶寶，眼睛發出綠色螢光',
       say: '這是受精後 36 小時的斑馬魚寶寶，眼睛發出綠光。科學家用這種魚觀察眼睛是怎麼長出來的。',
-      credit: '照片：Vásquez-Ramírez MJ, Villanueva A, Lira E, Nahuelpan D, Kawakami K, Valdivia LE（Biological Research, 2025）<a href="https://link.springer.com/article/10.1186/s40659-025-00656-9/figures/1" target="_blank" rel="noopener">圖 1A</a>，<a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hant" target="_blank" rel="noopener">CC BY 4.0</a>，已裁切'
+      credit: 'Photo: Vásquez-Ramírez MJ, Villanueva A, Lira E, Nahuelpan D, Kawakami K, Valdivia LE (Biological Research, 2025), <a href="https://link.springer.com/article/10.1186/s40659-025-00656-9/figures/1" target="_blank" rel="noopener">Fig. 1A</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, cropped'
     },
     {
       id: 'heart', name: '心臟',
       img: 'images/glow-heart.jpg', w: 884, h: 510,
       alt: '受精後 100 小時的斑馬魚寶寶頭部，只有心臟發出綠色螢光',
       say: '這是受精後 100 小時的斑馬魚寶寶，只有心臟會發綠光。斑馬魚的心臟有一個心房、一個心室，在顯微鏡下可以看到它一直在跳。',
-      credit: '照片：Lam NT, Currie PD, Lieschke GJ, Rosenthal NA, Kaye DM（PLOS ONE, 2012）<a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0053210" target="_blank" rel="noopener">圖 1A</a>，CC BY 授權，已裁切'
+      credit: 'Photo: Lam NT, Currie PD, Lieschke GJ, Rosenthal NA, Kaye DM (PLOS ONE, 2012), <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0053210" target="_blank" rel="noopener">Fig. 1A</a>, CC BY, cropped'
     },
     {
       id: 'vessel', name: '血管',
-      img: 'images/glow-vessel.jpg', w: 1400, h: 498,
-      alt: '斑馬魚胚胎全身的血管發出綠色螢光，背上的小血管排得像梯子',
-      say: '這隻斑馬魚寶寶全身的血管都會發綠光，背上一節一節的小血管排得像梯子。血管會把血液送到全身。',
-      credit: '照片：Neurologische Klinik, Universitätsklinikum Düsseldorf，取自 <a href="https://www.hhu.de/die-hhu/presse-und-marketing/aktuelles/pressemeldungen-der-hhu/news-detailansicht/wie-das-gefaesssystem-waechst" target="_blank" rel="noopener">Heinrich-Heine-Universität Düsseldorf 新聞稿（2013）</a>'
+      img: 'images/glow-vessel.jpg', w: 1024, h: 576,
+      alt: '活的斑馬魚幼魚，全身血管發出綠色螢光，淋巴管是紅色',
+      say: '這隻斑馬魚寶寶全身的血管都發綠光，背上一節一節的小血管排得像梯子。紅色的是另一種管子，叫做淋巴管。',
+      credit: 'Image: © University of Auckland, from <a href="https://www.auckland.ac.nz/en/news/2026/02/18/lab-discovery-offers-hope-for-lymphoedema.html" target="_blank" rel="noopener">University of Auckland News (2026)</a>, used unaltered for non-profit education'
     }
   ];
   const GLOW_CHOICES = ['眼睛', '心臟', '血管', '肝臟', '腸道', '鰓'];

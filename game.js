@@ -628,7 +628,7 @@
         <path d="M226 205 C214 214 212 232 226 244 C240 256 270 254 284 244 C298 232 292 214 276 208 C262 202 238 198 226 205 Z" fill="#7d6440" opacity=".5"/>
         <g fill="#fff" opacity=".85"><circle cx="236" cy="206" r="4"/><circle cx="246" cy="203" r="3"/><circle cx="258" cy="206" r="4.5"/><circle cx="270" cy="204" r="3"/></g>`,
       hormone: `
-        <g transform="translate(700 138) rotate(70)">
+        <g transform="translate(716 206) rotate(78)">
           <rect x="-12" y="-16" width="24" height="32" rx="3" fill="#e39b4f" stroke="#8a5a2c" stroke-width="1"/>
           <rect x="-13" y="-21" width="26" height="7" rx="2" fill="#f4f1ea" stroke="#8a5a2c" stroke-width="1"/>
           <rect x="-9" y="-6" width="18" height="12" fill="#fbf6ea"/>
@@ -636,7 +636,7 @@
         <g transform="translate(662 222) rotate(-20)"><rect x="-9" y="-4" width="18" height="8" rx="4" fill="#fbfbf7" stroke="#8a5a2c" stroke-width=".8"/><path d="M0 -4 H5 A4 4 0 0 1 5 4 H0 Z" fill="#d9534f"/></g>
         <g transform="translate(690 236) rotate(25)"><rect x="-9" y="-4" width="18" height="8" rx="4" fill="#fbfbf7" stroke="#8a5a2c" stroke-width=".8"/><path d="M0 -4 H5 A4 4 0 0 1 5 4 H0 Z" fill="#4a7fb0"/></g>`
     };
-    const RING = { plastic: [496, 220, 46], waste: [254, 226, 42], hormone: [684, 196, 52] };
+    const RING = { plastic: [496, 220, 46], waste: [250, 226, 42], hormone: [694, 222, 44] };
 
     const itemsSvg = RIVER_ITEMS.map(it => {
       const [cx, cy, r] = RING[it.id];
@@ -657,28 +657,24 @@
     riverRoot.innerHTML = `
       <p class="rv-hint">溪流裡有三個污染來源。點點看，幫斑馬魚把溪水變乾淨。</p>
       <div class="rv-figure">
-        <svg class="rv-svg" viewBox="0 40 900 320" data-level="0" role="img" aria-label="有斑馬魚的河流，河邊有污染來源">
+        <svg class="rv-svg" viewBox="0 40 900 320" data-level="0" role="img" aria-label="有斑馬魚的溪流，溪裡有污染來源">
           <defs>
             ${fishDefs('rv')}
             <g id="rv-fish">${fishBody('rv', false)}</g>
           </defs>
-          <rect x="0" y="0" width="900" height="400" fill="#efe9dc"/>
-          <path d="M0 150 C120 96 220 126 330 104 C450 80 560 118 680 96 C780 78 850 104 900 92 L900 210 L0 210 Z" fill="#cfd8bd"/>
-          <path d="M0 176 C150 150 300 170 450 156 C600 142 750 166 900 150 L900 210 L0 210 Z" fill="#b8c49e"/>
-          <path class="rv-water" d="M0 206 Q225 199 450 206 T900 206 L900 400 L0 400 Z"/>
-          <path d="M0 334 C200 324 400 344 600 332 C750 324 850 336 900 330 L900 400 L0 400 Z" fill="#b9a77f" opacity=".75"/>
-          <g fill="#a2916a" opacity=".7"><ellipse cx="120" cy="342" rx="9" ry="4"/><ellipse cx="380" cy="348" rx="7" ry="3"/><ellipse cx="560" cy="338" rx="10" ry="4"/><ellipse cx="800" cy="344" rx="8" ry="3"/></g>
-          <!-- 左岸和排水管 -->
-          <path d="M0 150 L210 150 C245 150 262 172 282 214 L0 214 Z" fill="#c8b48a"/>
-          <path d="M0 150 L210 150 C245 150 262 172 282 214" fill="none" stroke="#8fa06a" stroke-width="4"/>
-          <path d="M150 168 H222 Q232 168 234 180 L238 198" fill="none" stroke="#8f8a80" stroke-width="9" stroke-linecap="round"/>
-          <!-- 右岸 -->
-          <path d="M900 140 L702 140 C670 140 652 166 638 214 L900 214 Z" fill="#c8b48a"/>
-          <path d="M900 140 L702 140 C670 140 652 166 638 214" fill="none" stroke="#8fa06a" stroke-width="4"/>
+          <!-- 背景圖：images/river-bg.jpg（2.8:1），水面約在 y=197，河床約在 y=312 -->
+          <image href="images/river-bg.jpg" x="0" y="40" width="900" height="320" preserveAspectRatio="xMidYMid slice"/>
+          <!-- 溪水的混濁程度：解決越多污染越透明 -->
+          <linearGradient id="rv-murk-fade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#7a6a3e"/><stop offset=".82" stop-color="#7a6a3e"/><stop offset="1" stop-color="#7a6a3e" stop-opacity="0"/>
+          </linearGradient>
+          <rect class="rv-murk" x="0" y="198" width="900" height="128" fill="url(#rv-murk-fade)"/>
+          <!-- 排水管：從左邊伸進溪裡 -->
+          <path d="M-10 184 H198 Q212 184 214 196 L216 206" fill="none" stroke="#8f8a80" stroke-width="9" stroke-linecap="round"/>
           <!-- 斑馬魚 -->
           ${fishUse(330, 262, 0.11, false, 0)}
-          ${fishUse(700, 290, 0.1, true, 0.8)}
-          ${fishUse(110, 278, 0.09, false, 1.6)}
+          ${fishUse(760, 268, 0.1, true, 0.8)}
+          ${fishUse(100, 272, 0.09, false, 1.6)}
           <!-- 污染來源 -->
           ${itemsSvg}
         </svg>

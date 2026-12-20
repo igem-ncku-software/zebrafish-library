@@ -259,10 +259,10 @@ img { max-width: 100%; display: block; }
   max-width: 52rem;
 }
 .rv-svg { display: block; width: 100%; height: auto; }
-.rv-water { fill: #9a9a72; transition: fill 1s ease; }
-.rv-svg[data-level="1"] .rv-water { fill: #93a088; }
-.rv-svg[data-level="2"] .rv-water { fill: #89a9ad; }
-.rv-svg[data-level="3"] .rv-water { fill: #7fb0d6; }
+.rv-murk { opacity: 0.5; transition: opacity 1s ease; }
+.rv-svg[data-level="1"] .rv-murk { opacity: 0.33; }
+.rv-svg[data-level="2"] .rv-murk { opacity: 0.16; }
+.rv-svg[data-level="3"] .rv-murk { opacity: 0; }
 
 .rv-item { cursor: pointer; outline: none; transition: opacity 0.8s ease; }
 .rv-hit { fill: transparent; }

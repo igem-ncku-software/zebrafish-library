@@ -378,7 +378,8 @@ img { max-width: 100%; display: block; }
   color: var(--blue-ink);
   margin: 1.5rem 0 0.35rem;
 }
-#intro h3 + .intro-q { margin-top: 0; }
+#intro h3 + .intro-q,
+#conclusion h3 + .intro-q { margin-top: 0; }
 #intro p { max-width: 40em; }
 
 /* 活動簡介的基本資料 */

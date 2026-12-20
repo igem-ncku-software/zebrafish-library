@@ -308,20 +308,8 @@ img { max-width: 100%; display: block; }
 .rv-card p,
 .rv-end p { margin: 0 0 0.75rem; }
 .rv-q { font-weight: 700; }
-.rv-statement {
-  margin: 0 0 1rem;
-  padding: 0.75rem 1rem;
-  border-left: 4px solid var(--blue);
-  background: var(--paper);
-  font-size: 1.15rem;
-  line-height: 1.7;
-}
-.rv-choices { display: flex; gap: 0.75rem; }
-.rv-choice { min-width: 5.5rem; justify-content: center; text-align: center; font-size: 1.3rem; font-weight: 700; cursor: pointer; }
-.rv-hint-btn { margin-top: 0.75rem; }
-.rv-hints p { margin: 0.6rem 0 0; color: var(--ink-soft); }
-.rv-hints span { display: inline-block; margin-right: 0.5rem; color: var(--blue-ink); font-weight: 700; }
-.rv-feedback .btn { margin-top: 0.75rem; font-size: 1rem; cursor: pointer; }
+.rv-choices { display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-start; }
+.rv-choice { text-align: left; font-size: 1.05rem; cursor: pointer; }
 .rv-choice:disabled { cursor: default; }
 .rv-choice.is-right { border-color: var(--blue); box-shadow: 0 0 0 2px var(--blue); color: var(--blue-ink); }
 .rv-choice.is-wrong { border-color: #b5523b; box-shadow: 0 0 0 2px #b5523b; color: #a4452f; opacity: 0.7; }

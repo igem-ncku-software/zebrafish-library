@@ -455,7 +455,7 @@
     let order = [], step = 0, right = 0, answered = false;
 
     function start() {
-      order = shuffle([...GLOW_ROUNDS]);
+      order = [...GLOW_ROUNDS];  // 固定順序：眼睛、心臟、血管
       step = 0;
       right = 0;
       show();

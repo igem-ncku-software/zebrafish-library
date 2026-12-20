@@ -581,202 +581,206 @@
 
 
   /* ============ 遊戲三：溪流守護隊 ============
-     內容照關卡三和企劃書：塑膠垃圾、生活廢水、假賀爾蒙。
-     點河邊的污染來源，選出對的做法，河水就會一步步變乾淨 */
-  const RIVER_ITEMS = [
+     照關卡三小組（冠瑋、侑霖）的桌遊「斑馬魚溪流守護隊」改編：
+     乾淨值從 5 開始（0～10）。每個事件發生會扣乾淨值，
+     玩家先選一張調查卡找出問題，再選一張改善行動卡解決問題，選對就加回乾淨值 */
+  const RIVER_INVESTIGATE = [
+    { id: 'sample', name: '水樣分析員', text: '到河的上游、中游、下游取水，檢查河水裡有什麼。' },
+    { id: 'embryo', name: '觀察胚胎', text: '把斑馬魚胚胎養在乾淨的水和要檢查的河水裡，比較牠們長得正不正常。' },
+    { id: 'micro', name: '微塑膠研究員', text: '找出河水裡小於 5 毫米的微塑膠。' }
+  ];
+  const RIVER_ACTIONS = [
+    { id: 'cleanup', name: '河岸淨溪隊', text: '沿著河岸把塑膠垃圾撿起來。' },
+    { id: 'trace', name: '追查污染源', text: '沿著河往上游找，看看污染是從哪裡來的。' },
+    { id: 'plant', name: '污水處理站', text: '家裡排出的污水先經過處理，去除污染物後再排放。' }
+  ];
+  const RIVER_EVENTS = [
     {
-      id: 'plastic', name: '塑膠垃圾',
-      clue: '塑膠瓶和塑膠袋丟進河裡不會消失，而是慢慢碎成很小的「微塑膠」，小魚可能把它當成食物吃下肚。研究人員會觀察吃到微塑膠的斑馬魚，看牠們的活動和身體有沒有改變。',
-      choices: [
-        { t: '做好垃圾分類和回收，不亂丟', ok: true },
-        { t: '丟進河裡，水會把它沖走', why: '河水只會把垃圾帶到別的地方，最後流進大海。' },
-        { t: '埋在河邊的土裡', why: '塑膠埋在土裡也不會分解，下雨時還可能被沖回河裡。' }
-      ]
+      id: 'plastic', name: '河面出現塑膠垃圾', loss: 2,
+      text: '塑膠很輕、不容易分解，在陽光、風和水流的作用下，會慢慢碎成小於 5 毫米的微塑膠，可能被水裡的生物吃下肚。',
+      investigate: 'micro', action: 'cleanup',
+      investigateOk: '微塑膠研究員找到河水裡的微塑膠，確認塑膠已經碎成小顆粒了。',
+      actionOk: '淨溪隊把河面和河岸的塑膠垃圾撿乾淨，就不會再碎成微塑膠。'
     },
     {
-      id: 'waste', name: '生活廢水',
-      clue: '我們洗碗、洗衣服的水裡有清潔劑和油，沒處理就流進河裡，會讓河水變髒。科學家會把斑馬魚胚胎養在不同的水裡，比較牠們長得好不好。',
-      choices: [
-        { t: '清潔劑適量就好，不倒太多', ok: true },
-        { t: '清潔劑倒越多，洗得越乾淨', why: '多出來的清潔劑沒有用，最後都流進河裡。' },
-        { t: '炸過東西的油直接倒進水槽', why: '廢油會讓水管堵住，也會汙染河水，應該裝起來回收。' }
-      ]
+      id: 'farm', name: '雨水把農地泥沙沖進河裡', loss: 2,
+      text: '下雨時，雨水把農地的泥沙和農藥一起沖進河裡。斑馬魚胚胎碰到受污染的水，可能出現心包膜水腫、卵黃囊水腫、身體彎曲等情形。',
+      investigate: 'embryo', action: 'trace',
+      investigateOk: '比較乾淨的水和河水裡的胚胎，發現河水裡的胚胎長得不正常，代表水裡有東西會傷害生物。',
+      actionOk: '往上游追查，找到農藥是從哪一塊農地流進河裡的，才能從源頭改善。'
     },
     {
-      id: 'hormone', name: '假賀爾蒙',
-      clue: '有些藥物、清潔用品和塑膠裡的物質進到水裡後，會假裝成身體裡的賀爾蒙，影響魚的發育，所以叫「假賀爾蒙」。科學家觀察斑馬魚胚胎的發育和存活，就能知道這些水會不會傷害生物。',
-      choices: [
-        { t: '沒吃完的藥拿回藥局回收', ok: true },
-        { t: '用不到的藥丟進馬桶沖掉', why: '沖進馬桶的藥，最後還是會流進河裡。' },
-        { t: '把藥倒在河邊的草地上', why: '下雨的時候，藥會被沖進河裡。' }
-      ]
+      id: 'sewage', name: '生活污水流進河裡', loss: 2,
+      text: '廚房、浴室和洗衣機排出的水，沒處理就流進河裡。污水裡可能有「假荷爾蒙」，它就像穿著假制服的壞郵差，會亂送信，讓魚的身體收到錯誤的指令。',
+      investigate: 'sample', action: 'plant',
+      investigateOk: '在上游、中游、下游取水比較，找出污水是從哪一段流進河裡的。',
+      actionOk: '污水先送到污水處理站，把污染物去掉再排放，河水就不會被弄髒。'
     }
   ];
+  const cardEvent = (kind, id) => RIVER_EVENTS.find(e => e[kind] === id);
 
   function initRiver() {
-    // 污染來源的圖：都是自己畫的簡單造型
-    const ITEM_ART = {
+    // 每個事件在河裡看得到的污染
+    const POLLUTION_ART = {
       plastic: `
-        <g transform="translate(468 204) rotate(-12)">
+        <g transform="translate(468 206) rotate(-12)">
           <rect x="-24" y="-8" width="48" height="16" rx="6" fill="#d9eef0" stroke="#6f8f95" stroke-width="1.2"/>
           <rect x="24" y="-4" width="7" height="8" rx="1.5" fill="#4a7fb0"/>
-          <rect x="-14" y="-6" width="18" height="12" fill="#f2f2ea" opacity=".9"/>
         </g>
-        <path d="M512 214 C522 204 540 206 544 216 C548 228 536 236 526 232 C516 236 506 226 512 214 Z" fill="#fbfbf7" stroke="#a9b1b0" stroke-width="1" opacity=".85"/>
+        <path d="M512 216 C522 206 540 208 544 218 C548 230 536 238 526 234 C516 238 506 228 512 216 Z" fill="#fbfbf7" stroke="#a9b1b0" stroke-width="1" opacity=".85"/>
         <g fill="#d9534f" opacity=".8"><rect x="470" y="246" width="3" height="3"/><rect x="492" y="258" width="2.5" height="2.5" fill="#4a7fb0"/><rect x="506" y="243" width="2.5" height="2.5" fill="#e3b341"/><rect x="520" y="262" width="3" height="3"/></g>`,
-      waste: `
-        <path d="M226 205 C214 214 212 232 226 244 C240 256 270 254 284 244 C298 232 292 214 276 208 C262 202 238 198 226 205 Z" fill="#7d6440" opacity=".5"/>
-        <g fill="#fff" opacity=".85"><circle cx="236" cy="206" r="4"/><circle cx="246" cy="203" r="3"/><circle cx="258" cy="206" r="4.5"/><circle cx="270" cy="204" r="3"/></g>`,
-      hormone: `
-        <g transform="translate(700 138) rotate(70)">
-          <rect x="-12" y="-16" width="24" height="32" rx="3" fill="#e39b4f" stroke="#8a5a2c" stroke-width="1"/>
-          <rect x="-13" y="-21" width="26" height="7" rx="2" fill="#f4f1ea" stroke="#8a5a2c" stroke-width="1"/>
-          <rect x="-9" y="-6" width="18" height="12" fill="#fbf6ea"/>
-        </g>
-        <g transform="translate(662 222) rotate(-20)"><rect x="-9" y="-4" width="18" height="8" rx="4" fill="#fbfbf7" stroke="#8a5a2c" stroke-width=".8"/><path d="M0 -4 H5 A4 4 0 0 1 5 4 H0 Z" fill="#d9534f"/></g>
-        <g transform="translate(690 236) rotate(25)"><rect x="-9" y="-4" width="18" height="8" rx="4" fill="#fbfbf7" stroke="#8a5a2c" stroke-width=".8"/><path d="M0 -4 H5 A4 4 0 0 1 5 4 H0 Z" fill="#4a7fb0"/></g>`
+      farm: `
+        <path d="M700 206 C740 214 790 212 840 220 C860 232 850 262 820 268 C770 276 720 262 690 246 C672 236 676 214 700 206 Z" fill="#8a6b3f" opacity=".55"/>`,
+      sewage: `
+        <path d="M150 206 C138 216 136 234 150 246 C164 258 196 256 210 246 C224 234 218 216 202 210 C188 204 162 200 150 206 Z" fill="#7d6440" opacity=".5"/>
+        <g fill="#fff" opacity=".85"><circle cx="160" cy="208" r="4"/><circle cx="172" cy="205" r="3"/><circle cx="184" cy="208" r="4.5"/></g>`
     };
-    const RING = { plastic: [496, 220, 46], waste: [254, 226, 42], hormone: [684, 196, 52] };
 
-    const itemsSvg = RIVER_ITEMS.map(it => {
-      const [cx, cy, r] = RING[it.id];
-      return `
-        <g class="rv-item" data-id="${it.id}" tabindex="0" role="button" aria-label="${it.name}">
-          <circle class="rv-hit" cx="${cx}" cy="${cy}" r="${r}"/>
-          <circle class="rv-ring" cx="${cx}" cy="${cy}" r="${r - 6}"/>
-          ${ITEM_ART[it.id]}
-        </g>`;
-    }).join('');
-
-    // 河裡的斑馬魚：沿用網站上畫好的斑馬魚，縮小放進河裡
     const fishUse = (x, y, k, flip, delay) => `
       <g class="rv-swimmer" style="animation-delay:${delay}s">
         <use href="#rv-fish" transform="translate(${x} ${y}) scale(${flip ? -k : k} ${k})"/>
       </g>`;
 
     riverRoot.innerHTML = `
-      <p class="rv-hint">河邊有三個污染來源。點點看，幫斑馬魚把河水變乾淨。</p>
+      <p class="rv-hint">溪流發生了污染事件！先選一張調查卡找出問題，再選一張改善行動卡解決問題，讓乾淨值越高越好。</p>
       <div class="rv-figure">
-        <svg class="rv-svg" viewBox="0 40 900 320" data-level="0" role="img" aria-label="有斑馬魚的河流，河邊有污染來源">
+        <svg class="rv-svg" viewBox="0 40 900 320" role="img" aria-label="有斑馬魚的溪流">
           <defs>
             ${fishDefs('rv')}
             <g id="rv-fish">${fishBody('rv', false)}</g>
           </defs>
-          <rect x="0" y="0" width="900" height="400" fill="#efe9dc"/>
-          <path d="M0 132 C150 104 300 124 450 108 C600 92 750 118 900 102 L900 210 L0 210 Z" fill="#e2d8c3"/>
+          <!-- 背景：之後換成 images/river-bg.jpg -->
+          <g class="rv-bg">
+            <rect x="0" y="0" width="900" height="400" fill="#efe9dc"/>
+            <path d="M0 150 C120 96 220 126 330 104 C450 80 560 118 680 96 C780 78 850 104 900 92 L900 210 L0 210 Z" fill="#cfd8bd"/>
+            <path d="M0 176 C150 150 300 170 450 156 C600 142 750 166 900 150 L900 210 L0 210 Z" fill="#b8c49e"/>
+          </g>
           <path class="rv-water" d="M0 206 Q225 199 450 206 T900 206 L900 400 L0 400 Z"/>
           <path d="M0 334 C200 324 400 344 600 332 C750 324 850 336 900 330 L900 400 L0 400 Z" fill="#b9a77f" opacity=".75"/>
           <g fill="#a2916a" opacity=".7"><ellipse cx="120" cy="342" rx="9" ry="4"/><ellipse cx="380" cy="348" rx="7" ry="3"/><ellipse cx="560" cy="338" rx="10" ry="4"/><ellipse cx="800" cy="344" rx="8" ry="3"/></g>
-          <!-- 左岸、房子、排水管 -->
-          <path d="M0 150 L210 150 C245 150 262 172 282 214 L0 214 Z" fill="#c8b48a"/>
-          <path d="M0 150 L210 150 C245 150 262 172 282 214" fill="none" stroke="#8fa06a" stroke-width="4"/>
-          <rect x="50" y="94" width="110" height="56" fill="#efe6d2" stroke="#6b6355" stroke-width="1.2"/>
-          <path d="M40 96 L105 60 L170 96 Z" fill="#a5654b"/>
-          <rect x="68" y="108" width="24" height="20" fill="#cfe0ea" stroke="#6b6355" stroke-width="1"/>
-          <rect x="120" y="116" width="22" height="34" fill="#8a6a4c"/>
-          <path d="M160 136 H222 Q232 136 234 150 L238 198" fill="none" stroke="#8f8a80" stroke-width="9" stroke-linecap="round"/>
-          <!-- 右岸 -->
-          <path d="M900 140 L702 140 C670 140 652 166 638 214 L900 214 Z" fill="#c8b48a"/>
-          <path d="M900 140 L702 140 C670 140 652 166 638 214" fill="none" stroke="#8fa06a" stroke-width="4"/>
-          <g fill="#8fa06a"><circle cx="820" cy="126" r="16"/><circle cx="842" cy="120" r="20"/><circle cx="864" cy="128" r="15"/></g>
-          <!-- 斑馬魚 -->
           ${fishUse(330, 262, 0.11, false, 0)}
           ${fishUse(700, 290, 0.1, true, 0.8)}
           ${fishUse(110, 278, 0.09, false, 1.6)}
-          <!-- 污染來源 -->
-          ${itemsSvg}
+          <g class="rv-pollution"></g>
         </svg>
       </div>
-      <p class="rv-progress" aria-live="polite"></p>
-      <div class="rv-card" aria-live="polite" hidden></div>
-      <div class="rv-end" aria-live="polite" hidden></div>`;
+      <div class="rv-meter" aria-live="polite">
+        <span class="rv-meter-label">乾淨值</span>
+        <span class="rv-meter-bar"></span>
+        <span class="rv-meter-num"></span>
+      </div>
+      <div class="rv-card"></div>`;
 
     const svg = riverRoot.querySelector('.rv-svg');
+    const pollutionG = svg.querySelector('.rv-pollution');
+    const bar = riverRoot.querySelector('.rv-meter-bar');
+    const num = riverRoot.querySelector('.rv-meter-num');
     const card = riverRoot.querySelector('.rv-card');
-    const end = riverRoot.querySelector('.rv-end');
-    const progress = riverRoot.querySelector('.rv-progress');
-    let fixed = new Set();
-    let current = null;
+    let clean = 5, step = 0, stage = 'event', order = [];
 
-    function update() {
-      svg.dataset.level = fixed.size;
-      svg.classList.toggle('is-clean', fixed.size === RIVER_ITEMS.length);
-      progress.textContent = `已經解決 ${fixed.size} / ${RIVER_ITEMS.length} 個污染`;
-      svg.querySelectorAll('.rv-item').forEach(g => g.classList.toggle('is-fixed', fixed.has(g.dataset.id)));
+    function setClean(v) {
+      clean = Math.max(0, Math.min(10, v));
+      bar.innerHTML = Array.from({ length: 10 }, (_, i) => `<i class="${i < clean ? 'on' : ''}"></i>`).join('');
+      num.textContent = `${clean} / 10`;
+      // 河水顏色：乾淨值越高越清澈
+      const mix = (a, b) => Math.round(a + (b - a) * clean / 10);
+      svg.querySelector('.rv-water').style.fill = `rgb(${mix(143, 127)}, ${mix(138, 176)}, ${mix(98, 214)})`;
+      svg.classList.toggle('is-sick', clean <= 4);
+      svg.classList.toggle('is-clean', clean >= 7);
     }
 
-    function open(id) {
-      if (fixed.has(id)) return;
-      current = RIVER_ITEMS.find(x => x.id === id);
-      const opts = shuffle(current.choices.map((c, i) => ({ ...c, i })));
-      card.hidden = false;
+    function cardButtons(list) {
+      return list.map(c => `
+        <button type="button" class="rv-pick" data-id="${c.id}">
+          <strong>${c.name}</strong><span>${c.text}</span>
+        </button>`).join('');
+    }
+
+    function showEvent() {
+      const ev = order[step];
+      stage = 'investigate';
+      pollutionG.innerHTML = POLLUTION_ART[ev.id];
+      setClean(clean - ev.loss);
       card.innerHTML = `
-        <h4>${current.name}</h4>
-        <p>${current.clue}</p>
-        <p class="rv-q">我們可以怎麼做？</p>
-        <div class="rv-choices">${opts.map(c => `<button type="button" class="fg-card rv-choice" data-i="${c.i}">${c.t}</button>`).join('')}</div>
+        <p class="rv-step">事件 ${step + 1} / ${order.length}</p>
+        <h4>${ev.name}</h4>
+        <p>${ev.text}</p>
+        <p class="rv-loss">乾淨值 −${ev.loss}</p>
+        <p class="rv-q">先調查：選一張調查卡</p>
+        <div class="rv-picks">${cardButtons(RIVER_INVESTIGATE)}</div>
         <div class="rv-feedback"></div>`;
-      const r = card.getBoundingClientRect();
-      if (r.top > window.innerHeight - 120) {
-        window.scrollBy({ top: r.top - window.innerHeight + 260, behavior: 'smooth' });
-      }
     }
 
-    function choose(i, btn) {
-      const c = current.choices[i];
+    function pick(id, btn) {
+      const ev = order[step];
+      const kind = stage === 'investigate' ? 'investigate' : 'action';
+      const ok = ev[kind] === id;
       const fb = card.querySelector('.rv-feedback');
-      if (c.ok) {
-        card.querySelectorAll('.rv-choice').forEach(b => { b.disabled = true; });
-        btn.classList.add('is-right');
-        fixed.add(current.id);
-        update();
-        if (fixed.size === RIVER_ITEMS.length) {
-          fb.innerHTML = '<p>答對了！</p>';
-          setTimeout(finish, 900);
-        } else {
-          fb.innerHTML = '<p>答對了！河水乾淨了一點。再找找看還有哪裡有污染。</p>';
-        }
+      card.querySelectorAll('.rv-pick').forEach(b => { b.disabled = true; });
+      btn.classList.add(ok ? 'is-right' : 'is-wrong');
+      if (ok) {
+        const gain = kind === 'investigate' ? 1 : 2;
+        setClean(clean + gain);
+        if (kind === 'action') pollutionG.innerHTML = '';
+        fb.innerHTML = `<p><strong>選對了！乾淨值 +${gain}</strong></p><p>${kind === 'investigate' ? ev.investigateOk : ev.actionOk}</p>`;
       } else {
-        btn.classList.add('is-wrong');
-        btn.disabled = true;
-        fb.innerHTML = `<p>${c.why} 再想想看。</p>`;
+        const right = (kind === 'investigate' ? RIVER_INVESTIGATE : RIVER_ACTIONS).find(c => c.id === ev[kind]);
+        const fits = cardEvent(kind, id);
+        fb.innerHTML = `<p><strong>這張卡比較適合用在「${fits.name}」。</strong></p><p>這個事件要用「${right.name}」：${kind === 'investigate' ? ev.investigateOk : ev.actionOk}</p>`;
+        if (kind === 'action') pollutionG.innerHTML = '';
       }
+      const next = document.createElement('button');
+      next.type = 'button';
+      next.className = 'btn rv-next';
+      if (kind === 'investigate') {
+        next.textContent = '接著行動';
+        next.addEventListener('click', () => {
+          stage = 'action';
+          card.querySelector('.rv-q').textContent = '再行動：選一張改善行動卡';
+          card.querySelector('.rv-picks').innerHTML = cardButtons(RIVER_ACTIONS);
+          fb.innerHTML = '';
+        });
+      } else {
+        next.textContent = step === order.length - 1 ? '看結果' : '下一個事件';
+        next.addEventListener('click', () => {
+          step++;
+          if (step >= order.length) finish();
+          else showEvent();
+        });
+      }
+      fb.appendChild(next);
     }
 
     function finish() {
-      card.hidden = true;
-      end.hidden = false;
-      end.innerHTML = `
-        <p class="gl-result">河水變乾淨了，斑馬魚也恢復了活力！</p>
-        <p>科學家就是用斑馬魚來檢查，河水裡的污染會不會傷害生物。保護河川，也是在保護生活在裡面的小魚。</p>
-        <button type="button" class="btn" data-rv="again">再玩一次</button>`;
+      stage = 'end';
+      pollutionG.innerHTML = '';
+      const msg = clean >= 7
+        ? '溪流變乾淨了，斑馬魚游得很開心！'
+        : clean >= 5
+          ? '溪流比原本好一點了，再找找看有沒有更好的做法。'
+          : '溪流還是很髒，斑馬魚生病了，再試一次吧！';
+      card.innerHTML = `
+        <p class="gl-result">最後的乾淨值：${clean} / 10</p>
+        <p>${msg}</p>
+        <p>小小的斑馬魚，可以幫助我們研究環境。科學家把斑馬魚胚胎養在要檢查的河水裡，看牠們長得正不正常，就能知道水有沒有被污染。</p>
+        <button type="button" class="btn rv-again">再玩一次</button>`;
+      card.querySelector('.rv-again').addEventListener('click', start);
     }
 
-    function reset() {
-      fixed = new Set();
-      current = null;
-      card.hidden = true;
-      end.hidden = true;
-      update();
+    function start() {
+      order = shuffle([...RIVER_EVENTS]);
+      step = 0;
+      clean = 5;
+      setClean(5);
+      showEvent();
     }
 
-    svg.addEventListener('click', e => {
-      const g = e.target.closest('.rv-item');
-      if (g) open(g.dataset.id);
-    });
-    svg.addEventListener('keydown', e => {
-      const g = e.target.closest('.rv-item');
-      if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(g.dataset.id); }
-    });
     card.addEventListener('click', e => {
-      const b = e.target.closest('.rv-choice');
-      if (b && !b.disabled) choose(Number(b.dataset.i), b);
-    });
-    end.addEventListener('click', e => {
-      if (e.target.closest('[data-rv="again"]')) reset();
+      const b = e.target.closest('.rv-pick');
+      if (b && !b.disabled && (stage === 'investigate' || stage === 'action')) pick(b.dataset.id, b);
     });
 
-    update();
+    start();
   }
 
   if (!root) {

@@ -249,7 +249,7 @@ img { max-width: 100%; display: block; }
 .gl-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
 .gl-actions .btn { font-size: 1rem; cursor: pointer; }
 
-/* ============ 遊戲三：河川偵探 ============ */
+/* ============ 遊戲三：溪流守護隊 ============ */
 .river-game { margin-top: 1.5rem; }
 .rv-hint { margin-bottom: 0.75rem; color: var(--ink-soft); }
 .rv-figure {

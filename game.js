@@ -272,6 +272,10 @@
   const HEART_PTS = [[198, 245], [201, 240], [208, 238], [216, 239], [224, 236], [234, 235], [245, 236], [252, 240], [254, 246], [249, 252], [244, 256], [238, 262], [231, 268], [224, 268], [219, 262], [214, 255], [208, 251], [201, 250]];
   const HEART_OUTLINE = `${HEART_PTS[0].join(' ')}${smooth(HEART_PTS, true)} Z`;
 
+  // 魚鰾：前室是橢圓形，後室細長、往尾巴漸細，中間一道縮起來的窄頸相連
+  const BLADDER_PTS = [[288, 221], [294, 208], [310, 203], [328, 204], [343, 210], [350, 216], [357, 213], [374, 207], [398, 205], [426, 207], [452, 213], [471, 222], [480, 231], [470, 238], [446, 242], [418, 245], [390, 245], [368, 242], [357, 235], [350, 229], [343, 234], [328, 239], [310, 240], [295, 234]];
+  const BLADDER_OUTLINE = `${BLADDER_PTS[0].join(' ')}${smooth(BLADDER_PTS, true)} Z`;
+
   const SHAPES = {
     eye: `
       <circle cx="116" cy="194" r="21" fill="url(#g-iris)" stroke="#3b3d38" stroke-width="1.6"/>
@@ -295,11 +299,10 @@
       <path d="M216 241 C215 246 214 250 211 252 M231 238 C230 244 233 249 240 252" fill="none" stroke="#6e1712" stroke-opacity=".5" stroke-width=".8"/>
       <path d="M220 246 C224 242 230 241 234 244" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/>`,
     bladder: `
-      <path d="M352 223 C357 221 362 221 368 223" fill="none" stroke="#9eabba" stroke-width="3" stroke-linecap="round"/>
-      <ellipse cx="322" cy="222" rx="33" ry="18" fill="url(#g-bladder)" stroke="#8d9aab" stroke-width=".9"/>
-      <ellipse cx="414" cy="226" rx="52" ry="20" fill="url(#g-bladder)" stroke="#8d9aab" stroke-width=".9"/>
-      <ellipse cx="312" cy="214" rx="14" ry="4.2" fill="#fff" opacity=".9" transform="rotate(-8 312 214)"/>
-      <ellipse cx="398" cy="217" rx="24" ry="4.8" fill="#fff" opacity=".9" transform="rotate(-5 398 217)"/>`,
+      <path d="M${BLADDER_OUTLINE}" fill="url(#g-bladder)" stroke="#8d9aab" stroke-width=".9"/>
+      <path d="M349 213 C352 218 352 224 349 231" fill="none" stroke="#8d9aab" stroke-opacity=".7" stroke-width=".9"/>
+      <path d="M298 212 C306 206 320 205 332 208" fill="none" stroke="#fff" stroke-opacity=".95" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M368 212 C390 207 420 208 446 214" fill="none" stroke="#fff" stroke-opacity=".95" stroke-width="3.2" stroke-linecap="round"/>`,
     gut: `
       <path d="${GUT}" fill="none" stroke="#8c5f40" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="${GUT}" fill="none" stroke="#d6a174" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
@@ -317,7 +320,7 @@
     liver: '<path d="M248 236 H340 V273 H248 Z"/>',
     gill: '<path d="M158 196 H218 V252 H158 Z"/>',
     heart: '<circle cx="224" cy="250" r="22"/>',
-    bladder: '<path d="M286 202 H468 V248 H286 Z"/>',
+    bladder: '<path d="M284 200 H484 V248 H284 Z"/>',
     gut: `<path d="${GUT}" fill="none" stroke-width="18"/><path d="M252 228 H326 V258 H252 Z"/>`,
     spine: `<path d="${SPINE_LINE}" fill="none" stroke-width="18"/>`
   };

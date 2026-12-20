@@ -251,7 +251,7 @@ img { max-width: 100%; display: block; }
 
 /* ============ 遊戲三：溪流守護隊 ============ */
 .river-game { margin-top: 1.5rem; }
-.rv-hint { margin-bottom: 0.75rem; color: var(--ink-soft); max-width: 44em; }
+.rv-hint { margin-bottom: 0.75rem; color: var(--ink-soft); }
 .rv-figure {
   border: 1px solid var(--line);
   border-radius: 6px;
@@ -259,25 +259,45 @@ img { max-width: 100%; display: block; }
   max-width: 52rem;
 }
 .rv-svg { display: block; width: 100%; height: auto; }
-.rv-water { transition: fill 1s ease; }
+.rv-water { fill: #9a9a72; transition: fill 1s ease; }
+.rv-svg[data-level="1"] .rv-water { fill: #93a088; }
+.rv-svg[data-level="2"] .rv-water { fill: #89a9ad; }
+.rv-svg[data-level="3"] .rv-water { fill: #7fb0d6; }
 
-/* 乾淨值低：魚灰灰的；乾淨值高：恢復顏色、游起來 */
-.rv-swimmer { transition: filter 1s, opacity 1s; }
-.rv-svg.is-sick .rv-swimmer { filter: grayscale(0.85); opacity: 0.7; }
-.rv-svg.is-clean .rv-swimmer { animation: rv-swim 3.2s ease-in-out infinite alternate; }
+.rv-item { cursor: pointer; outline: none; transition: opacity 0.8s ease; }
+.rv-hit { fill: transparent; }
+.rv-ring {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rv-pulse 1.8s ease-in-out infinite;
+}
+.rv-item:hover .rv-ring,
+.rv-item:focus-visible .rv-ring { stroke-width: 3; }
+.rv-item.is-fixed { opacity: 0; pointer-events: none; }
+@keyframes rv-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.12); opacity: 0.35; }
+}
+
+/* 河水髒的時候，魚灰灰的、不太動；變乾淨後恢復顏色、游起來 */
+.rv-swimmer { filter: grayscale(0.85); opacity: 0.7; transition: filter 1s, opacity 1s; }
+.rv-svg.is-clean .rv-swimmer {
+  filter: none;
+  opacity: 1;
+  animation: rv-swim 3.2s ease-in-out infinite alternate;
+}
 @keyframes rv-swim {
   from { transform: translate(-14px, 0); }
   to { transform: translate(14px, -4px); }
 }
 
-.rv-meter { display: flex; align-items: center; gap: 0.75rem; margin: 1rem 0 0.25rem; }
-.rv-meter-label { font-weight: 700; }
-.rv-meter-bar { display: flex; gap: 3px; }
-.rv-meter-bar i { display: block; width: 18px; height: 12px; border-radius: 2px; background: var(--line); transition: background 0.4s; }
-.rv-meter-bar i.on { background: var(--blue); }
-.rv-meter-num { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
-
-.rv-card {
+.rv-progress { margin: 1rem 0 0.5rem; color: var(--ink-soft); font-size: 0.95rem; }
+.rv-card,
+.rv-end {
   margin-top: 0.75rem;
   padding: 1rem 1.25rem;
   max-width: 44rem;
@@ -285,30 +305,16 @@ img { max-width: 100%; display: block; }
   border-left: 4px solid var(--blue);
 }
 .rv-card h4 { font-size: 1.4rem; margin-bottom: 0.4rem; }
-.rv-card p { margin: 0 0 0.75rem; }
-.rv-step { color: var(--ink-soft); font-size: 0.9rem; margin-bottom: 0.2rem !important; }
-.rv-loss { color: #a4452f; font-weight: 700; }
-.rv-q { font-weight: 700; margin-top: 1rem !important; }
-.rv-picks { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0.6rem; }
-.rv-pick {
-  font: inherit;
-  text-align: left;
-  color: var(--ink);
-  background: #fff;
-  border: 1px solid #cfc3ab;
-  border-radius: 4px;
-  box-shadow: 0 2px 0 #d9ccb2;
-  padding: 0.6rem 0.8rem;
-  cursor: pointer;
-}
-.rv-pick strong { display: block; font-family: var(--font-display); font-size: 1.1rem; margin-bottom: 0.2rem; }
-.rv-pick span { font-size: 0.95rem; color: var(--ink-soft); line-height: 1.6; }
-.rv-pick:hover:not(:disabled) { border-color: var(--blue); }
-.rv-pick:disabled { cursor: default; opacity: 0.55; }
-.rv-pick.is-right { opacity: 1; border-color: var(--blue); box-shadow: 0 0 0 2px var(--blue); }
-.rv-pick.is-wrong { opacity: 1; border-color: #b5523b; box-shadow: 0 0 0 2px #b5523b; }
+.rv-card p,
+.rv-end p { margin: 0 0 0.75rem; }
+.rv-q { font-weight: 700; }
+.rv-choices { display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-start; }
+.rv-choice { text-align: left; font-size: 1.05rem; cursor: pointer; }
+.rv-choice:disabled { cursor: default; }
+.rv-choice.is-right { border-color: var(--blue); box-shadow: 0 0 0 2px var(--blue); color: var(--blue-ink); }
+.rv-choice.is-wrong { border-color: #b5523b; box-shadow: 0 0 0 2px #b5523b; color: #a4452f; opacity: 0.7; }
 .rv-feedback p { margin: 0.75rem 0 0; }
-.rv-next, .rv-again { margin-top: 0.75rem; font-size: 1rem; cursor: pointer; }
+.rv-end .btn { font-size: 1rem; cursor: pointer; }
 
 .fg-hint {
   margin-bottom: 0.75rem;
@@ -631,5 +637,5 @@ img { max-width: 100%; display: block; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .fg-organ, .fg-slots, .gl-dark { transition: none; }
-  .rv-svg.is-clean .rv-swimmer { animation: none; }
+  .rv-ring, .rv-svg.is-clean .rv-swimmer { animation: none; }
 }

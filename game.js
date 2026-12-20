@@ -405,111 +405,54 @@
   }));
 
   /* ============ 遊戲二：螢光偵探 ============
-     藍光下只有一個地方發光，猜是哪裡；開燈後對照正常的斑馬魚。
-     題目都是研究室真的在用的螢光斑馬魚：心臟、腦和神經、肝臟、眼睛水晶體、血管 */
-  function vessels(aorta, vein, width) {
-    let d1 = '', d2 = '', d3 = '';
-    const a = [], v = [];
-    for (let x = 236; x <= 716; x += 12) {
-      a.push(`${x} ${r1(spineY(x) + 9)}`);
-      v.push(`${x} ${r1(spineY(x) + 14)}`);
-    }
-    d1 = 'M' + a.join(' L');
-    d2 = 'M' + v.join(' L');
-    // 體節之間的小血管，一節一節往上，看起來像梯子
-    for (let x = 242; x <= 704; x += 13) {
-      const y0 = spineY(x) + 8;
-      const y1 = top(x + 4) + 9;
-      d3 += `M${x} ${r1(y0)} L${x + 4} ${r1(y1)} `;
-    }
-    return `
-      <path d="${d2}" fill="none" stroke="${vein}" stroke-width="${width}" stroke-linecap="round"/>
-      <path d="${d1}" fill="none" stroke="${aorta}" stroke-width="${width + 0.6}" stroke-linecap="round"/>
-      <path d="${d3}" fill="none" stroke="${aorta}" stroke-width="${width * 0.7}" stroke-linecap="round"/>`;
-  }
-
+     三張真的螢光斑馬魚照片，猜發綠光的是哪裡。照片下方標註作者、授權和來源 */
   const GLOW_ROUNDS = [
     {
-      id: 'heart', name: '心臟',
-      glow: `<path d="M${HEART_OUTLINE}"/>`,
-      say: '科學家把水母會發光的基因，接在只有心臟才會打開的「開關」後面，所以只有心臟會亮。這樣不用解剖，就能在顯微鏡下看到小魚的心臟一下一下地跳。'
-    },
-    {
-      id: 'brain', name: '腦',
-      glow: `<path d="M${TOP_BRAIN}"/><path d="${SPINE_LINE}" transform="translate(0 -6)" fill="none" stroke-width="3" opacity=".55"/>`,
-      say: '這隻魚的腦和神經會發光，連沿著背後的脊髓也亮起來。科學家用它來看神經細胞長在哪裡、怎麼連在一起。'
-    },
-    {
-      id: 'liver', name: '肝臟',
-      glow: `<path d="${LIVER_D}"/>`,
-      say: '這隻魚的肝臟會發光。肝臟長大、受傷或生病時，發光的範圍會跟著改變，科學家一看就知道肝臟發生了什麼事。'
-    },
-    {
       id: 'eye', name: '眼睛',
-      glow: '<circle cx="116" cy="194" r="9.5"/>',
-      say: '亮的是眼睛裡的水晶體。科學家常拿它當記號：只要看眼睛有沒有亮，就知道這隻魚身上有沒有帶著發光的基因。'
+      img: 'images/glow-eye.jpg', w: 1000, h: 750,
+      alt: '受精後兩天的斑馬魚寶寶頭部，眼睛發出綠色螢光，頭部其他地方是紅色',
+      say: '這是受精後兩天的斑馬魚寶寶。科學家讓眼睛裡的神經細胞發出綠光，紅色是另一種染色。',
+      credit: '照片：IchaJaroslav，<a href="https://commons.wikimedia.org/wiki/File:Zn5-ath5-fish.tif" target="_blank" rel="noopener">Wikimedia Commons</a>，<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant" target="_blank" rel="noopener">CC BY-SA 4.0</a>，已裁切'
+    },
+    {
+      id: 'heart', name: '心臟',
+      img: 'images/glow-heart.jpg', w: 400, h: 250,
+      alt: '受精後兩天的斑馬魚寶寶，心臟發出綠色螢光',
+      say: '這是受精後兩天的斑馬魚寶寶，只有心臟會發綠光。斑馬魚的心臟有一個心房、一個心室，在顯微鏡下可以看到它一直在跳。',
+      credit: '照片：Auman H, Coleman H, Riley H, Olale F, Tsai H, Yelon D（PLoS Biology, 2007），<a href="https://commons.wikimedia.org/wiki/File:Functional-Modulation-of-Cardiac-Form-through-Regionally-Confined-Cell-Shape-Changes-pbio.0050053.sv004.ogv" target="_blank" rel="noopener">Wikimedia Commons</a>，<a href="https://creativecommons.org/licenses/by/2.5/deed.zh-hant" target="_blank" rel="noopener">CC BY 2.5</a>，影片截圖並裁切'
     },
     {
       id: 'vessel', name: '血管',
-      glow: vessels('#a8ffbd', '#a8ffbd', 2.4),
-      say: '這隻魚全身的血管都會發光，背上一節一節的小血管像一排梯子。科學家用它觀察血管怎麼長出來，也用來測試藥物會不會影響血管。'
+      img: 'images/glow-vessel.jpg', w: 1400, h: 498,
+      alt: '斑馬魚胚胎全身的血管發出綠色螢光，背上的小血管排得像梯子',
+      say: '這隻斑馬魚寶寶全身的血管都會發綠光，背上一節一節的小血管排得像梯子。血管會把血液送到全身。',
+      credit: '照片：Neurologische Klinik, Universitätsklinikum Düsseldorf，取自 <a href="https://www.hhu.de/die-hhu/presse-und-marketing/aktuelles/pressemeldungen-der-hhu/news-detailansicht/wie-das-gefaesssystem-waechst" target="_blank" rel="noopener">Heinrich-Heine-Universität Düsseldorf 新聞稿（2013）</a>'
     }
   ];
-  const GLOW_CHOICES = ['心臟', '腦', '肝臟', '眼睛', '血管', '腸道', '鰓', '魚鰾'];
+  const GLOW_CHOICES = ['眼睛', '心臟', '血管', '腦', '肝臟', '腸道'];
 
   function initGlow() {
-    const lightShape = id => id === 'vessel' ? vessels('#c0453c', '#6f2a3a', 2.2) : SHAPES[id];
     glowRoot.innerHTML = `
-      <p class="gl-hint">在藍光下，斑馬魚身上只有一個地方會發光。猜猜看是哪裡？</p>
-      <div class="gl-figure">
-        <svg class="gl-svg" viewBox="40 40 850 320" role="img" aria-label="藍光下的斑馬魚">
-          <defs>
-            ${fishDefs('gl')}
-            <filter id="gl-blur" x="-30%" y="-30%" width="160%" height="160%">
-              <feGaussianBlur stdDeviation="4" result="b"/>
-              <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-            </filter>
-          </defs>
-          <g class="gl-light">
-            ${fishBody('gl', true)}
-            <g class="gl-light-organ"></g>
-          </g>
-          <g class="gl-dark">
-            <rect x="0" y="0" width="${W}" height="400" fill="#0b1411"/>
-            <g class="gl-ghost">
-              <path d="${TAIL}"/><path d="${DORSAL}"/><path d="${ANAL}"/><path d="${PELVIC}"/>
-              <path d="${BODY}" stroke="none"/>
-              <path d="M${TOP_PTS[0].join(' ')}${smooth(TOP_PTS)} M${BOT_PTS[0].join(' ')}${smooth(BOT_PTS)}" fill="none"/>
-              <path d="${PECTORAL}"/>
-              <circle cx="116" cy="194" r="21" fill="none"/>
-            </g>
-            <g class="gl-glow" fill="#a8ffbd" stroke="#a8ffbd" filter="url(#gl-blur)"></g>
-          </g>
-        </svg>
-      </div>
+      <p class="gl-hint">這些是真的斑馬魚照片。科學家讓魚身上的一個地方發出綠光，猜猜看是哪裡？</p>
+      <figure class="gl-figure">
+        <div class="gl-photo"><img alt="" decoding="async"></div>
+        <figcaption class="gl-credit"></figcaption>
+      </figure>
       <p class="gl-progress" aria-live="polite"></p>
       <div class="gl-options"></div>
       <div class="gl-feedback" aria-live="polite"></div>
       <div class="gl-actions">
-        <button type="button" class="btn btn-quiet" data-gl="toggle" hidden></button>
         <button type="button" class="btn" data-gl="next" hidden>下一題</button>
       </div>`;
 
-    const svg = glowRoot.querySelector('.gl-svg');
-    const glowG = svg.querySelector('.gl-glow');
-    const lightG = svg.querySelector('.gl-light-organ');
+    const figure = glowRoot.querySelector('.gl-figure');
+    const img = glowRoot.querySelector('.gl-photo img');
+    const credit = glowRoot.querySelector('.gl-credit');
     const progress = glowRoot.querySelector('.gl-progress');
     const optionsEl = glowRoot.querySelector('.gl-options');
     const feedback = glowRoot.querySelector('.gl-feedback');
-    const toggleBtn = glowRoot.querySelector('[data-gl="toggle"]');
     const nextBtn = glowRoot.querySelector('[data-gl="next"]');
-    let order = [], step = 0, right = 0, answered = false, light = false;
-
-    function setLight(on) {
-      light = on;
-      svg.classList.toggle('is-light', on);
-      toggleBtn.textContent = on ? '關燈看螢光' : '開燈看看';
-    }
+    let order = [], step = 0, right = 0, answered = false;
 
     function start() {
       order = shuffle([...GLOW_ROUNDS]);
@@ -521,15 +464,17 @@
     function show() {
       const q = order[step];
       answered = false;
-      setLight(false);
-      glowG.innerHTML = q.glow;
-      lightG.innerHTML = lightShape(q.id);
+      figure.hidden = false;
+      img.src = q.img;
+      img.width = q.w;
+      img.height = q.h;
+      img.alt = '發出綠色螢光的斑馬魚寶寶';
+      credit.innerHTML = q.credit;
       progress.textContent = `第 ${step + 1} / ${order.length} 題`;
       const others = shuffle(GLOW_CHOICES.filter(n => n !== q.name)).slice(0, 3);
       const opts = shuffle([q.name, ...others]);
       optionsEl.innerHTML = opts.map(n => `<button type="button" class="fg-card gl-option" data-name="${n}">${n}</button>`).join('');
       feedback.innerHTML = '';
-      toggleBtn.hidden = true;
       nextBtn.hidden = true;
     }
 
@@ -539,26 +484,22 @@
       const q = order[step];
       const ok = name === q.name;
       if (ok) right++;
+      img.alt = q.alt;
       optionsEl.querySelectorAll('.gl-option').forEach(b => {
         b.disabled = true;
         if (b.dataset.name === q.name) b.classList.add('is-right');
         else if (b.dataset.name === name) b.classList.add('is-wrong');
       });
       feedback.innerHTML = `<p class="gl-result">${ok ? '答對了！' : `是${q.name}喔。`}</p><p>${q.say}</p>`;
-      setLight(true);
-      toggleBtn.hidden = false;
       nextBtn.hidden = false;
       nextBtn.textContent = step === order.length - 1 ? '看結果' : '下一題';
     }
 
     function finish() {
-      setLight(false);
-      glowG.innerHTML = GLOW_ROUNDS.map(r => r.glow).join('');
-      lightG.innerHTML = '';
+      figure.hidden = true;
       progress.textContent = '';
       optionsEl.innerHTML = '';
-      feedback.innerHTML = `<p class="gl-result">答對 ${right} / ${order.length}</p><p>這些會發光的斑馬魚，都是研究室裡真的在用的。</p>`;
-      toggleBtn.hidden = true;
+      feedback.innerHTML = `<p class="gl-result">答對 ${right} / ${order.length}</p><p>科學家利用螢光蛋白，讓想觀察的器官發出綠光，就能在顯微鏡下看清楚。這些照片都是研究室真的拍到的。</p>`;
       nextBtn.hidden = false;
       nextBtn.textContent = '再玩一次';
       step = order.length;
@@ -568,7 +509,6 @@
       const b = e.target.closest('.gl-option');
       if (b) answer(b.dataset.name);
     });
-    toggleBtn.addEventListener('click', () => setLight(!light));
     nextBtn.addEventListener('click', () => {
       if (step >= order.length) { start(); return; }
       step++;
@@ -579,37 +519,37 @@
     start();
   }
 
-
   /* ============ 遊戲三：溪流守護隊 ============
-     內容照關卡三小組的簡報和企劃書：塑膠垃圾、生活污水、假荷爾蒙。
-     點河邊的污染來源，選出對的做法，河水就會一步步變乾淨 */
+     題目照關卡三小組（冠瑋、侑霖）的簡報：
+     假荷爾蒙、生活污水是簡報裡的是非題和提示；塑膠用簡報「塑膠有甚麼特色」「塑膠基礎知識」的內容出題。
+     簡報的句子都是錯的，答「錯」才對 */
   const RIVER_ITEMS = [
     {
       id: 'plastic', name: '塑膠垃圾',
-      clue: '塑膠瓶和塑膠袋丟進河裡不會消失，會在陽光、風和水流的作用下，慢慢碎成小於 5 毫米的「微塑膠」，小魚可能把它當成食物吃下肚。',
-      choices: [
-        { t: '做好垃圾分類和回收，不亂丟', ok: true },
-        { t: '丟進河裡，水會把它沖走', why: '河水只會把垃圾帶到別的地方，最後流進大海。' },
-        { t: '埋在河邊的土裡', why: '塑膠埋在土裡也不會分解，下雨時還可能被沖回河裡。' }
-      ]
+      statement: '塑膠瓶、塑膠袋丟進河裡，過一陣子就會自己分解、消失不見。',
+      hints: [
+        '塑膠的特色是輕便、耐腐蝕、可塑性高，而且「不易分解」。',
+        '塑膠瓶、塑膠袋在陽光、風、水流和摩擦的作用下，會慢慢變成什麼樣子呢？'
+      ],
+      explain: '塑膠不易分解，只會慢慢碎裂成小於 5 毫米的「微塑膠」。微塑膠很小，可能跑進魚的身體裡。'
     },
     {
       id: 'waste', name: '生活污水',
-      clue: '廚房、浴室和洗衣機排出的水裡有清潔劑和油，沒處理就流進河裡，會讓河水變髒。科學家會把斑馬魚胚胎養在乾淨的水和河水裡，比較牠們長得正不正常。',
-      choices: [
-        { t: '清潔劑適量就好，不倒太多', ok: true },
-        { t: '清潔劑倒越多，洗得越乾淨', why: '多出來的清潔劑沒有用，最後都流進河裡。' },
-        { t: '炸過東西的油直接倒進水槽', why: '廢油會讓水管堵住，也會汙染河水，應該裝起來回收。' }
-      ]
+      statement: '如果家裡有剩菜、剩飯或湯汁，可以直接倒進水溝，反正下雨時雨水就會把它們沖走！',
+      hints: [
+        '剩菜、剩飯和菜渣都屬於廚餘，不能因為它們是食物，就隨意丟棄喔！',
+        '大部分水管都會集中流到附近的污水處理廠。'
+      ],
+      explain: '剩菜、剩飯和湯汁都是廚餘，不能倒進水溝。廚房、浴室、洗衣機排出的生活污水，會流到污水處理廠處理。'
     },
     {
       id: 'hormone', name: '假荷爾蒙',
-      clue: '荷爾蒙就像身體裡的小郵差，幫忙送重要的信。有些藥物、防曬乳和不合格的塑膠容器流進水裡後，會變成「假荷爾蒙」，像穿著假制服的壞郵差到處亂送信，讓魚的身體收到錯誤的指令。',
-      choices: [
-        { t: '沒吃完的藥拿回藥局回收', ok: true },
-        { t: '用不到的藥丟進馬桶沖掉', why: '沖進馬桶的藥，最後還是會流進河裡。' },
-        { t: '把藥倒在河邊的草地上', why: '下雨的時候，藥會被沖進河裡。' }
-      ]
+      statement: '假荷爾蒙就像穿著假制服的壞郵差，會在身體裡幫忙送信，讓我們的身體變健康。',
+      hints: [
+        '假荷爾蒙亂送信時，身體的器官細胞會收到「錯誤的指令」，這會讓我們的身體變得如何呢？',
+        '這些會亂給細胞下錯誤指令的壞郵差，是「幫忙讓身體變健康」，還是會「讓身體生病」呢？'
+      ],
+      explain: '假荷爾蒙是一種壞東西，跑到水裡被魚吃掉後，會騙魚的身體，讓魚生病。不合格的塑膠容器、流進海裡的化學防曬劑，都可能帶來假荷爾蒙。'
     }
   ];
 
@@ -655,7 +595,7 @@
       </g>`;
 
     riverRoot.innerHTML = `
-      <p class="rv-hint">溪流裡有三個污染來源。點點看，幫斑馬魚把溪水變乾淨。</p>
+      <p class="rv-hint">溪流裡有三個污染來源。點點看，答對問題，幫斑馬魚把溪水變乾淨。</p>
       <div class="rv-figure">
         <svg class="rv-svg" viewBox="0 40 900 320" data-level="0" role="img" aria-label="有斑馬魚的溪流，溪裡有污染來源">
           <defs>
@@ -669,8 +609,6 @@
             <stop offset="0" stop-color="#7a6a3e"/><stop offset=".82" stop-color="#7a6a3e"/><stop offset="1" stop-color="#7a6a3e" stop-opacity="0"/>
           </linearGradient>
           <rect class="rv-murk" x="0" y="198" width="900" height="128" fill="url(#rv-murk-fade)"/>
-          <!-- 排水管：從左邊伸進溪裡 -->
-          <path d="M-10 184 H198 Q212 184 214 196 L216 206" fill="none" stroke="#8f8a80" stroke-width="9" stroke-linecap="round"/>
           <!-- 斑馬魚 -->
           ${fishUse(330, 262, 0.11, false, 0)}
           ${fishUse(760, 268, 0.1, true, 0.8)}
@@ -697,16 +635,23 @@
       svg.querySelectorAll('.rv-item').forEach(g => g.classList.toggle('is-fixed', fixed.has(g.dataset.id)));
     }
 
+    let hintShown = 0;
+
     function open(id) {
       if (fixed.has(id)) return;
       current = RIVER_ITEMS.find(x => x.id === id);
-      const opts = shuffle(current.choices.map((c, i) => ({ ...c, i })));
+      hintShown = 0;
       card.hidden = false;
       card.innerHTML = `
         <h4>${current.name}</h4>
-        <p>${current.clue}</p>
-        <p class="rv-q">我們可以怎麼做？</p>
-        <div class="rv-choices">${opts.map(c => `<button type="button" class="fg-card rv-choice" data-i="${c.i}">${c.t}</button>`).join('')}</div>
+        <p class="rv-q">這句話是對的，還是錯的？</p>
+        <p class="rv-statement">${current.statement}</p>
+        <div class="rv-choices">
+          <button type="button" class="fg-card rv-choice" data-a="o">對</button>
+          <button type="button" class="fg-card rv-choice" data-a="x">錯</button>
+        </div>
+        <button type="button" class="fg-link rv-hint-btn">看提示</button>
+        <div class="rv-hints"></div>
         <div class="rv-feedback"></div>`;
       const r = card.getBoundingClientRect();
       if (r.top > window.innerHeight - 120) {
@@ -714,24 +659,30 @@
       }
     }
 
-    function choose(i, btn) {
-      const c = current.choices[i];
+    function showHint() {
+      if (!current || hintShown >= current.hints.length) return;
+      card.querySelector('.rv-hints').insertAdjacentHTML('beforeend',
+        `<p><span>提示 ${hintShown + 1}</span>${current.hints[hintShown]}</p>`);
+      hintShown++;
+      if (hintShown >= current.hints.length) card.querySelector('.rv-hint-btn').hidden = true;
+    }
+
+    function choose(answer, btn) {
       const fb = card.querySelector('.rv-feedback');
-      if (c.ok) {
+      if (answer === 'x') {
         card.querySelectorAll('.rv-choice').forEach(b => { b.disabled = true; });
+        card.querySelector('.rv-hint-btn').hidden = true;
         btn.classList.add('is-right');
         fixed.add(current.id);
         update();
-        if (fixed.size === RIVER_ITEMS.length) {
-          fb.innerHTML = '<p>答對了！</p>';
-          setTimeout(finish, 900);
-        } else {
-          fb.innerHTML = '<p>答對了！河水乾淨了一點。再找找看還有哪裡有污染。</p>';
-        }
+        const done = fixed.size === RIVER_ITEMS.length;
+        fb.innerHTML = `<p><strong>答對了，這句話是錯的！</strong>${current.explain}</p>`
+          + (done ? '<button type="button" class="btn" data-rv="finish">看結果</button>' : '<p>溪水乾淨了一點，再找找看還有哪裡有污染。</p>');
       } else {
         btn.classList.add('is-wrong');
         btn.disabled = true;
-        fb.innerHTML = `<p>${c.why} 再想想看。</p>`;
+        fb.innerHTML = '<p>再想想看，先看看提示。</p>';
+        showHint();
       }
     }
 
@@ -762,7 +713,9 @@
     });
     card.addEventListener('click', e => {
       const b = e.target.closest('.rv-choice');
-      if (b && !b.disabled) choose(Number(b.dataset.i), b);
+      if (b && !b.disabled) choose(b.dataset.a, b);
+      if (e.target.closest('.rv-hint-btn')) showHint();
+      if (e.target.closest('[data-rv="finish"]')) finish();
     });
     end.addEventListener('click', e => {
       if (e.target.closest('[data-rv="again"]')) reset();

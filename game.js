@@ -416,10 +416,10 @@
     },
     {
       id: 'heart', name: '心臟',
-      img: 'images/glow-heart.jpg', w: 400, h: 250,
-      alt: '受精後兩天的斑馬魚寶寶，心臟發出綠色螢光',
-      say: '這是受精後兩天的斑馬魚寶寶，只有心臟會發綠光。斑馬魚的心臟有一個心房、一個心室，在顯微鏡下可以看到它一直在跳。',
-      credit: '照片：Auman H, Coleman H, Riley H, Olale F, Tsai H, Yelon D（PLoS Biology, 2007），<a href="https://commons.wikimedia.org/wiki/File:Functional-Modulation-of-Cardiac-Form-through-Regionally-Confined-Cell-Shape-Changes-pbio.0050053.sv004.ogv" target="_blank" rel="noopener">Wikimedia Commons</a>，<a href="https://creativecommons.org/licenses/by/2.5/deed.zh-hant" target="_blank" rel="noopener">CC BY 2.5</a>，影片截圖並裁切'
+      img: 'images/glow-heart.jpg', w: 884, h: 510,
+      alt: '受精後 100 小時的斑馬魚寶寶頭部，只有心臟發出綠色螢光',
+      say: '這是受精後 100 小時的斑馬魚寶寶，只有心臟會發綠光。斑馬魚的心臟有一個心房、一個心室，在顯微鏡下可以看到它一直在跳。',
+      credit: '照片：Lam NT, Currie PD, Lieschke GJ, Rosenthal NA, Kaye DM（PLOS ONE, 2012）<a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0053210" target="_blank" rel="noopener">圖 1A</a>，CC BY 授權，已裁切'
     },
     {
       id: 'vessel', name: '血管',

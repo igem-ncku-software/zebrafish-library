@@ -7,7 +7,8 @@
 (() => {
   const root = document.getElementById('fish-game');
   const heroFish = document.querySelector('.hero-fish');
-  if (!root && !heroFish) return;
+  const glowRoot = document.getElementById('glow-game');
+  if (!root && !heroFish && !glowRoot) return;
 
   const NS = 'http://www.w3.org/2000/svg';
   const W = 900;   // 圖的座標系 900 × 400，頭朝左
@@ -276,6 +277,8 @@
   const BLADDER_PTS = [[288, 221], [294, 208], [310, 203], [328, 204], [343, 210], [350, 216], [357, 213], [374, 207], [398, 205], [426, 207], [452, 213], [471, 222], [480, 231], [470, 238], [446, 242], [418, 245], [390, 245], [368, 242], [357, 235], [350, 229], [343, 234], [328, 239], [310, 240], [295, 234]];
   const BLADDER_OUTLINE = `${BLADDER_PTS[0].join(' ')}${smooth(BLADDER_PTS, true)} Z`;
 
+  const LIVER_D = 'M252 252 C254 240 270 236 290 240 C306 243 320 246 332 252 C340 257 338 266 326 268 C316 270 306 268 298 264 C292 270 284 272 274 271 C259 271 251 263 252 252 Z';
+
   const SHAPES = {
     eye: `
       <circle cx="116" cy="194" r="21" fill="url(#g-iris)" stroke="#3b3d38" stroke-width="1.6"/>
@@ -287,7 +290,7 @@
       <path d="M151 179 C152 183 151 187 150 190 M164 173 C166 180 167 186 168 192 M195 169 C196 175 197 180 199 185 M170 193 C180 191 192 191 203 196" fill="none" stroke="#b08478" stroke-opacity=".6" stroke-width=".9" stroke-linecap="round"/>
       <path d="M168 168 C174 164 182 163 188 165 M200 167 C203 165 207 165 210 167" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/>`,
     liver: `
-      <path d="M252 252 C254 240 270 236 290 240 C306 243 320 246 332 252 C340 257 338 266 326 268 C316 270 306 268 298 264 C292 270 284 272 274 271 C259 271 251 263 252 252 Z" fill="url(#g-liver)" stroke="#4d2418" stroke-width=".8"/>
+      <path d="${LIVER_D}" fill="url(#g-liver)" stroke="#4d2418" stroke-width=".8"/>
       <path d="M288 241 C290 250 294 258 298 264" fill="none" stroke="#4d2418" stroke-opacity=".5" stroke-width=".9"/>
       <path d="M262 246 C270 241 282 241 290 243" fill="none" stroke="#e7a98c" stroke-opacity=".7" stroke-width="1.6" stroke-linecap="round"/>`,
     gill: gills(),
@@ -384,7 +387,201 @@
         ${fishBody('hero', false)}
       </svg>`;
   }
-  if (!root) return;
+  // 共用的器官漸層
+  if (!document.querySelector('.svg-defs')) {
+    document.body.insertAdjacentHTML('afterbegin',
+      `<svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>${ORGAN_DEFS}</defs></svg>`);
+  }
+
+  /* ============ 分頁：器官配對／螢光偵探 ============ */
+  const tabs = [...document.querySelectorAll('.game-tabs [role="tab"]')];
+  tabs.forEach(tab => tab.addEventListener('click', () => {
+    tabs.forEach(t => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+  }));
+
+  /* ============ 遊戲二：螢光偵探 ============
+     藍光下只有一個地方發光，猜是哪裡；開燈後對照正常的斑馬魚。
+     題目都是研究室真的在用的螢光斑馬魚：心臟、腦和神經、肝臟、眼睛水晶體、血管 */
+  function vessels(aorta, vein, width) {
+    let d1 = '', d2 = '', d3 = '';
+    const a = [], v = [];
+    for (let x = 236; x <= 716; x += 12) {
+      a.push(`${x} ${r1(spineY(x) + 9)}`);
+      v.push(`${x} ${r1(spineY(x) + 14)}`);
+    }
+    d1 = 'M' + a.join(' L');
+    d2 = 'M' + v.join(' L');
+    // 體節之間的小血管，一節一節往上，看起來像梯子
+    for (let x = 242; x <= 704; x += 13) {
+      const y0 = spineY(x) + 8;
+      const y1 = top(x + 4) + 9;
+      d3 += `M${x} ${r1(y0)} L${x + 4} ${r1(y1)} `;
+    }
+    return `
+      <path d="${d2}" fill="none" stroke="${vein}" stroke-width="${width}" stroke-linecap="round"/>
+      <path d="${d1}" fill="none" stroke="${aorta}" stroke-width="${width + 0.6}" stroke-linecap="round"/>
+      <path d="${d3}" fill="none" stroke="${aorta}" stroke-width="${width * 0.7}" stroke-linecap="round"/>`;
+  }
+
+  const GLOW_ROUNDS = [
+    {
+      id: 'heart', name: '心臟',
+      glow: `<path d="M${HEART_OUTLINE}"/>`,
+      say: '科學家把水母會發光的基因，接在只有心臟才會打開的「開關」後面，所以只有心臟會亮。這樣不用解剖，就能在顯微鏡下看到小魚的心臟一下一下地跳。'
+    },
+    {
+      id: 'brain', name: '腦',
+      glow: `<path d="M${TOP_BRAIN}"/><path d="${SPINE_LINE}" transform="translate(0 -6)" fill="none" stroke-width="3" opacity=".55"/>`,
+      say: '這隻魚的腦和神經會發光，連沿著背後的脊髓也亮起來。科學家用它來看神經細胞長在哪裡、怎麼連在一起。'
+    },
+    {
+      id: 'liver', name: '肝臟',
+      glow: `<path d="${LIVER_D}"/>`,
+      say: '這隻魚的肝臟會發光。肝臟長大、受傷或生病時，發光的範圍會跟著改變，科學家一看就知道肝臟發生了什麼事。'
+    },
+    {
+      id: 'eye', name: '眼睛',
+      glow: '<circle cx="116" cy="194" r="9.5"/>',
+      say: '亮的是眼睛裡的水晶體。科學家常拿它當記號：只要看眼睛有沒有亮，就知道這隻魚身上有沒有帶著發光的基因。'
+    },
+    {
+      id: 'vessel', name: '血管',
+      glow: vessels('#a8ffbd', '#a8ffbd', 2.4),
+      say: '這隻魚全身的血管都會發光，背上一節一節的小血管像一排梯子。科學家用它觀察血管怎麼長出來，也用來測試藥物會不會影響血管。'
+    }
+  ];
+  const GLOW_CHOICES = ['心臟', '腦', '肝臟', '眼睛', '血管', '腸道', '鰓', '魚鰾'];
+
+  function initGlow() {
+    const lightShape = id => id === 'vessel' ? vessels('#c0453c', '#6f2a3a', 2.2) : SHAPES[id];
+    glowRoot.innerHTML = `
+      <p class="gl-hint">在藍光下，斑馬魚身上只有一個地方會發光。猜猜看是哪裡？</p>
+      <div class="gl-figure">
+        <svg class="gl-svg" viewBox="40 40 850 320" role="img" aria-label="藍光下的斑馬魚">
+          <defs>
+            ${fishDefs('gl')}
+            <filter id="gl-blur" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="4" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <g class="gl-light">
+            ${fishBody('gl', true)}
+            <g class="gl-light-organ"></g>
+          </g>
+          <g class="gl-dark">
+            <rect x="0" y="0" width="${W}" height="400" fill="#0b1411"/>
+            <g class="gl-ghost">
+              <path d="${TAIL}"/><path d="${DORSAL}"/><path d="${ANAL}"/><path d="${PELVIC}"/>
+              <path d="${BODY}" stroke="none"/>
+              <path d="M${TOP_PTS[0].join(' ')}${smooth(TOP_PTS)} M${BOT_PTS[0].join(' ')}${smooth(BOT_PTS)}" fill="none"/>
+              <path d="${PECTORAL}"/>
+              <circle cx="116" cy="194" r="21" fill="none"/>
+            </g>
+            <g class="gl-glow" fill="#a8ffbd" stroke="#a8ffbd" filter="url(#gl-blur)"></g>
+          </g>
+        </svg>
+      </div>
+      <p class="gl-progress" aria-live="polite"></p>
+      <div class="gl-options"></div>
+      <div class="gl-feedback" aria-live="polite"></div>
+      <div class="gl-actions">
+        <button type="button" class="btn btn-quiet" data-gl="toggle" hidden></button>
+        <button type="button" class="btn" data-gl="next" hidden>下一題</button>
+      </div>`;
+
+    const svg = glowRoot.querySelector('.gl-svg');
+    const glowG = svg.querySelector('.gl-glow');
+    const lightG = svg.querySelector('.gl-light-organ');
+    const progress = glowRoot.querySelector('.gl-progress');
+    const optionsEl = glowRoot.querySelector('.gl-options');
+    const feedback = glowRoot.querySelector('.gl-feedback');
+    const toggleBtn = glowRoot.querySelector('[data-gl="toggle"]');
+    const nextBtn = glowRoot.querySelector('[data-gl="next"]');
+    let order = [], step = 0, right = 0, answered = false, light = false;
+
+    function setLight(on) {
+      light = on;
+      svg.classList.toggle('is-light', on);
+      toggleBtn.textContent = on ? '關燈看螢光' : '開燈看看';
+    }
+
+    function start() {
+      order = shuffle([...GLOW_ROUNDS]);
+      step = 0;
+      right = 0;
+      show();
+    }
+
+    function show() {
+      const q = order[step];
+      answered = false;
+      setLight(false);
+      glowG.innerHTML = q.glow;
+      lightG.innerHTML = lightShape(q.id);
+      progress.textContent = `第 ${step + 1} / ${order.length} 題`;
+      const others = shuffle(GLOW_CHOICES.filter(n => n !== q.name)).slice(0, 3);
+      const opts = shuffle([q.name, ...others]);
+      optionsEl.innerHTML = opts.map(n => `<button type="button" class="fg-card gl-option" data-name="${n}">${n}</button>`).join('');
+      feedback.innerHTML = '';
+      toggleBtn.hidden = true;
+      nextBtn.hidden = true;
+    }
+
+    function answer(name) {
+      if (answered) return;
+      answered = true;
+      const q = order[step];
+      const ok = name === q.name;
+      if (ok) right++;
+      optionsEl.querySelectorAll('.gl-option').forEach(b => {
+        b.disabled = true;
+        if (b.dataset.name === q.name) b.classList.add('is-right');
+        else if (b.dataset.name === name) b.classList.add('is-wrong');
+      });
+      feedback.innerHTML = `<p class="gl-result">${ok ? '答對了！' : `是${q.name}喔。`}</p><p>${q.say}</p>`;
+      setLight(true);
+      toggleBtn.hidden = false;
+      nextBtn.hidden = false;
+      nextBtn.textContent = step === order.length - 1 ? '看結果' : '下一題';
+    }
+
+    function finish() {
+      setLight(false);
+      glowG.innerHTML = GLOW_ROUNDS.map(r => r.glow).join('');
+      lightG.innerHTML = '';
+      progress.textContent = '';
+      optionsEl.innerHTML = '';
+      feedback.innerHTML = `<p class="gl-result">答對 ${right} / ${order.length}</p><p>這些會發光的斑馬魚，都是研究室裡真的在用的。</p>`;
+      toggleBtn.hidden = true;
+      nextBtn.hidden = false;
+      nextBtn.textContent = '再玩一次';
+      step = order.length;
+    }
+
+    optionsEl.addEventListener('click', e => {
+      const b = e.target.closest('.gl-option');
+      if (b) answer(b.dataset.name);
+    });
+    toggleBtn.addEventListener('click', () => setLight(!light));
+    nextBtn.addEventListener('click', () => {
+      if (step >= order.length) { start(); return; }
+      step++;
+      if (step >= order.length) finish();
+      else show();
+    });
+
+    start();
+  }
+
+  if (!root) {
+    if (glowRoot) initGlow();
+    return;
+  }
 
   /* ============ 名牌空格 ============
      手機上整張圖會縮小，所以空格和字要放大，才看得清楚、點得到 */
@@ -412,7 +609,7 @@
     <div class="fg-figure">
       <svg class="fg-svg" viewBox="0 0 ${W} 400" role="img" aria-labelledby="fg-svg-title">
         <title id="fg-svg-title">斑馬魚側面解剖示意圖，旁邊有 8 個器官名稱空格</title>
-        <defs>${fishDefs('fg')}${ORGAN_DEFS}</defs>
+        <defs>${fishDefs('fg')}</defs>
         ${fishBody('fg', true)}
 
         <g class="fg-ghosts"></g>
@@ -686,4 +883,5 @@
   });
 
   render();
+  if (glowRoot) initGlow();
 })();

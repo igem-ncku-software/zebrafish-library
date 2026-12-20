@@ -194,7 +194,60 @@ img { max-width: 100%; display: block; }
 .band-tea { background: var(--tea); }
 
 /* ============ 小遊戲 ============ */
+/* 共用漸層用的隱形 svg */
+.svg-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* 遊戲分頁 */
+.game-tabs {
+  display: flex;
+  gap: 1.75rem;
+  margin-top: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+.game-tabs button {
+  font: inherit;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--ink-soft);
+  background: none;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  padding: 0.4rem 0;
+  margin-bottom: -1px;
+  cursor: pointer;
+}
+.game-tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--blue); }
+.game-tabs button:hover { color: var(--ink); }
+
 .fish-game { margin-top: 1.5rem; }
+
+/* ============ 遊戲二：螢光偵探 ============ */
+.glow-game { margin-top: 1.5rem; }
+.gl-hint { margin-bottom: 0.75rem; color: var(--ink-soft); }
+.gl-figure {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  max-width: 52rem;
+}
+.gl-svg { display: block; width: 100%; height: auto; }
+.gl-dark { transition: opacity 0.6s ease; }
+.gl-svg.is-light .gl-dark { opacity: 0; }
+.gl-ghost path,
+.gl-ghost circle { fill: rgba(70, 105, 92, 0.18); stroke: rgba(150, 205, 180, 0.35); stroke-width: 1.2; }
+.gl-ghost circle { fill: none; }
+.gl-progress { margin: 1rem 0 0.5rem; color: var(--ink-soft); font-size: 0.95rem; }
+.gl-options { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.gl-option { cursor: pointer; }
+.gl-option:disabled { cursor: default; opacity: 0.55; }
+.gl-option.is-right { opacity: 1; border-color: var(--blue); box-shadow: 0 0 0 2px var(--blue); color: var(--blue-ink); }
+.gl-option.is-wrong { opacity: 1; border-color: #b5523b; box-shadow: 0 0 0 2px #b5523b; color: #a4452f; }
+.gl-feedback p { margin: 1rem 0 0; max-width: 40em; }
+.gl-result { font-size: 1.25rem; font-weight: 700; }
+.gl-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
+.gl-actions .btn { font-size: 1rem; cursor: pointer; }
 
 .fg-hint {
   margin-bottom: 0.75rem;
@@ -516,5 +569,5 @@ img { max-width: 100%; display: block; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .fg-organ, .fg-slots { transition: none; }
+  .fg-organ, .fg-slots, .gl-dark { transition: none; }
 }

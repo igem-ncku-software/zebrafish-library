@@ -69,17 +69,6 @@ img { max-width: 100%; display: block; }
 /* ---------- 待補內容的標記（內容補完後把 class="todo" 拿掉） ---------- */
 .todo { color: #9a7b4f; }
 
-/* ---------- 照片佔位（之後換成 <img>） ---------- */
-.photo-slot {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 4 / 3;
-  background: repeating-linear-gradient(-45deg, transparent 0 10px, rgba(47, 54, 64, 0.05) 10px 20px), #ddd0b9;
-  color: var(--ink-soft);
-  font-size: 0.9rem;
-  border-radius: 4px;
-}
-
 /* ============ 上方選單 ============ */
 .site-header {
   position: sticky;
@@ -527,7 +516,6 @@ img { max-width: 100%; display: block; }
 }
 .stages > li + li { border-top: 1px dashed var(--line); }
 .stages > li:nth-child(even) { grid-template-columns: 15rem 1fr; }
-.stages > li:nth-child(even) .photo-slot,
 .stages > li:nth-child(even) .stage-photo { order: -1; }
 .stage-photo {
   display: block;
@@ -550,11 +538,20 @@ img { max-width: 100%; display: block; }
 .album {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
+  grid-auto-flow: dense;
   gap: 1.25rem;
   margin-top: 1.5rem;
 }
-.album .wide { grid-column: span 2; aspect-ratio: 8 / 3; }
-.album .tall { grid-row: span 2; aspect-ratio: auto; }
+.album img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 4px;
+}
+/* 直式照片佔兩列 */
+.album .tall { grid-row: span 2; aspect-ratio: auto; min-height: 0; contain: size; }
 
 /* ============ 團隊 ============ */
 .team {
@@ -618,11 +615,9 @@ img { max-width: 100%; display: block; }
 
   .stages > li,
   .stages > li:nth-child(even) { grid-template-columns: 1fr; gap: 1rem; }
-  .stages > li:nth-child(even) .photo-slot,
   .stages > li:nth-child(even) .stage-photo { order: 0; }
 
   .album { grid-template-columns: 1fr 1fr; }
-  .album .tall { grid-row: auto; aspect-ratio: 4 / 3; }
 
   .team { grid-template-columns: 1fr; }
 }
@@ -630,8 +625,7 @@ img { max-width: 100%; display: block; }
 @media (max-width: 520px) {
   .site-header { padding: 0 1rem; }
   .site-nav { gap: 1rem; font-size: 0.95rem; }
-  .album { grid-template-columns: 1fr; }
-  .album .wide { grid-column: auto; aspect-ratio: 4 / 3; }
+  .album { gap: 0.6rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
